@@ -240,7 +240,7 @@ def checkout():
             flash('Your cart is empty.', 'error')
             return redirect(url_for('shop.view_cart'))
 
-        total = sum(item['quantity'] * item['price'] for item in cart_items)
+        total = float(sum(item['quantity'] * item['price'] for item in cart_items))
         total = total * (1 - discount_pct / 100)
 
         client_total = request.form.get('total')
