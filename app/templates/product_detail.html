@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - GeraltShop{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="product-image" data-category="{{ product.category }}">
+        <div class="card-img" data-category="{{ product.category }}" style="height: 100%; width: 100%;"></div>
+    </div>
+    <div class="product-info">
+        <span class="category-tag">{{ product.category }}</span>
+        <h1>{{ product.name }}</h1>
+        <p class="product-price">{{ "%.0f"|format(product.price) }} crowns</p>
+        <p class="product-description">{{ product.description }}</p>
+
+        {% if product.stock > 10 %}
+        <p class="stock-info">In Stock ({{ product.stock }} available)</p>
+        {% elif product.stock > 0 %}
+        <p class="stock-info low">Low Stock - Only {{ product.stock }} left!</p>
+        {% else %}
+        <p class="stock-info low">Out of Stock</p>
+        {% endif %}
+
+        {% if current_user and product.stock > 0 %}
+        <form method="POST" action="/cart/add">
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <div style="display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0;">
+                <div style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 4px;">
+                    <button type="button" class="qty-btn qty-minus" style="padding: 0.5rem 1rem; background: none; border: none; color: var(--text-primary); cursor: pointer;">-</button>
+                    <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" style="width: 60px; text-align: center; padding: 0.5rem; background: var(--bg-input); border: none; color: var(--text-primary);">
+                    <button type="button" class="qty-btn qty-plus" style="padding: 0.5rem 1rem; background: none; border: none; color: var(--text-primary); cursor: pointer;">+</button>
+                </div>
+                <button type="submit" class="btn btn-primary">Add to Cart</button>
+            </div>
+        </form>
+        {% elif not current_user %}
+        <p style="margin-top: 1rem;"><a href="/login" class="btn">Login to Purchase</a></p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="reviews-section">
+    <h2>Reviews</h2>
+
+    {% if current_user %}
+    <div class="auth-card" style="margin-bottom: 2rem;">
+        <h3>Leave a Review</h3>
+        <form method="POST" action="/product/{{ product.id }}/review">
+            <div class="form-group">
+                <label>Rating</label>
+                <div class="star-rating">
+                    <input type="hidden" name="rating" value="5">
+                    {% for i in range(5) %}
+                    <span class="star {% if i < 5 %}active{% endif %}" style="cursor: pointer; font-size: 1.5rem; color: {% if i < 5 %}#e8c86e{% else %}#5a5855{% endif %};">&#9733;</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Comment</label>
+                <textarea name="comment" placeholder="Share your thoughts on this product..." rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% for review in reviews %}
+    <div class="review-card">
+        <div class="review-header">
+            <span class="review-author">{{ review.username }}</span>
+            <span class="review-rating">
+                {% for i in range(review.rating) %}&#9733;{% endfor %}{% for i in range(5 - review.rating) %}&#9734;{% endfor %}
+            </span>
+        </div>
+        <p class="review-comment">{{ review.comment|safe }}</p>
+        <p class="review-date">{{ review.created_at }}</p>
+    </div>
+    {% endfor %}
+
+    {% if not reviews %}
+    <p style="color: var(--text-secondary); padding: 1rem;">No reviews yet. Be the first to share your thoughts!</p>
+    {% endif %}
+</div>
+{% endblock %}

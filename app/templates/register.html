@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Register - GeraltShop{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>Join the Path</h1>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Create your account at The White Wolf's Emporium.
+        </p>
+        <form method="POST" action="/register">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Choose a username" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Choose a strong password" required>
+            </div>
+            <div class="form-group">
+                <label>Bio</label>
+                <textarea name="bio" placeholder="Tell us about yourself... (optional)" rows="3"></textarea>
+            </div>
+            <!-- Hidden field for testing -->
+            <input type="hidden" name="role" value="">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary);">
+            Already have an account? <a href="/login">Sign in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

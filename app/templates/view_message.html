@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Message - GeraltShop{% endblock %}
+
+{% block content %}
+{% if message %}
+<div class="auth-card" style="max-width: 700px; margin: 0 auto;">
+    <h2>{{ message.subject }}</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+        From: <strong>{{ message.sender_name }}</strong> | {{ message.created_at }}
+    </p>
+    <hr style="border-color: var(--border-color); margin-bottom: 1rem;">
+    <div style="line-height: 1.8;">{{ message.body|safe }}</div>
+</div>
+{% else %}
+<div style="text-align: center; padding: 3rem;">
+    <h2>Message Not Found</h2>
+</div>
+{% endif %}
+
+<div style="margin-top: 1.5rem;">
+    <a href="/profile/messages" class="btn">Back to Messages</a>
+</div>
+{% endblock %}

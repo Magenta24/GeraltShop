@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ contract.title }} - GeraltShop{% endblock %}
+
+{% block content %}
+<div class="auth-card" style="max-width: 800px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: start;">
+        <div>
+            <span class="difficulty-badge {{ contract.difficulty }}">{{ contract.difficulty }}</span>
+            <h1 style="margin-top: 0.5rem;">{{ contract.title }}</h1>
+        </div>
+        <p class="contract-reward" style="font-size: 2rem;">{{ "%.0f"|format(contract.reward) }} crowns</p>
+    </div>
+
+    <div style="margin: 1.5rem 0; line-height: 1.8;">{{ contract.description|safe }}</div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;">
+        <div style="background: var(--bg-input); padding: 1rem; border-radius: 4px;">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Monster Type</p>
+            <p>{{ contract.monster_type }}</p>
+        </div>
+        <div style="background: var(--bg-input); padding: 1rem; border-radius: 4px;">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Location</p>
+            <p>{{ contract.location }}</p>
+        </div>
+        <div style="background: var(--bg-input); padding: 1rem; border-radius: 4px;">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Posted By</p>
+            <p>{{ contract.poster_name }}</p>
+        </div>
+        <div style="background: var(--bg-input); padding: 1rem; border-radius: 4px;">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Status</p>
+            <span class="order-status {{ contract.status }}">{{ contract.status }}</span>
+        </div>
+    </div>
+
+    {% if current_user and contract.status == 'open' %}
+    <form method="POST" action="/contracts/{{ contract.id }}/claim">
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Claim This Contract</button>
+    </form>
+    {% elif current_user and contract.status == 'claimed' %}
+    <form method="POST" action="/contracts/{{ contract.id }}/complete">
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Mark as Completed</button>
+    </form>
+    {% endif %}
+</div>
+
+<div style="margin-top: 1.5rem;">
+    <a href="/contracts" class="btn">Back to Notice Board</a>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Witcher Contracts - GeraltShop{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+        <h1>Notice Board</h1>
+        <p style="color: var(--text-secondary);">Witcher contracts from across the Continent. Take a contract, slay the beast, collect the coin.</p>
+    </div>
+    {% if current_user %}
+    <a href="/contracts/post" class="btn btn-primary">Post Contract</a>
+    {% endif %}
+</div>
+
+<div class="filter-bar">
+    <a href="/contracts" class="{% if not request.args.get('difficulty') %}active{% endif %}">All</a>
+    <a href="/contracts?difficulty=easy" class="{% if request.args.get('difficulty') == 'easy' %}active{% endif %}">Easy</a>
+    <a href="/contracts?difficulty=medium" class="{% if request.args.get('difficulty') == 'medium' %}active{% endif %}">Medium</a>
+    <a href="/contracts?difficulty=hard" class="{% if request.args.get('difficulty') == 'hard' %}active{% endif %}">Hard</a>
+</div>
+
+{% for contract in contracts %}
+<div class="contract-card {{ contract.difficulty }}">
+    <div style="display: flex; justify-content: space-between; align-items: start;">
+        <div>
+            <h3><a href="/contracts/{{ contract.id }}">{{ contract.title }}</a></h3>
+            <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">{{ contract.description[:200] }}{% if contract.description|length > 200 %}...{% endif %}</p>
+            <div class="contract-meta">
+                <span><span class="difficulty-badge {{ contract.difficulty }}">{{ contract.difficulty }}</span></span>
+                <span>Monster: {{ contract.monster_type }}</span>
+                <span>Location: {{ contract.location }}</span>
+                <span>Posted by: {{ contract.poster_name }}</span>
+            </div>
+        </div>
+        <div style="text-align: right; min-width: 150px;">
+            <p class="contract-reward">{{ "%.0f"|format(contract.reward) }} crowns</p>
+            <span class="order-status {{ contract.status }}">{{ contract.status }}</span>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% if not contracts %}
+<div style="text-align: center; padding: 3rem;">
+    <h2>No Contracts Available</h2>
+    <p style="color: var(--text-secondary);">The notice board is empty. Check back later or post your own contract.</p>
+</div>
+{% endif %}
+{% endblock %}

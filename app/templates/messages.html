@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Messages - GeraltShop{% endblock %}
+
+{% block content %}
+<h1>Messages</h1>
+
+{% if messages %}
+<div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 4px;">
+    {% for msg in messages %}
+    <a href="/profile/message/{{ msg.id }}" class="message-item {% if not msg.is_read %}unread{% endif %}" style="display: flex; text-decoration: none; color: var(--text-primary);">
+        <div style="flex: 1;">
+            <strong>{{ msg.sender_name }}</strong>
+            <p style="color: var(--text-secondary);">{{ msg.subject }}</p>
+        </div>
+        <div style="color: var(--text-muted); font-size: 0.85rem;">
+            {{ msg.created_at }}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+<p style="margin-top: 1rem; color: var(--text-secondary); font-size: 0.85rem;">
+    Sort by: <a href="/profile/messages?sort=created_at DESC">Newest</a> |
+    <a href="/profile/messages?sort=created_at ASC">Oldest</a> |
+    <a href="/profile/messages?sort=is_read ASC">Unread first</a>
+</p>
+{% else %}
+<div style="text-align: center; padding: 3rem;">
+    <h2>No Messages</h2>
+    <p style="color: var(--text-secondary);">Your inbox is empty. No ravens have arrived.</p>
+</div>
+{% endif %}
+{% endblock %}

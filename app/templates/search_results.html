@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Search: {{ query }} - GeraltShop{% endblock %}
+
+{% block content %}
+<h1>Search Results</h1>
+
+<div class="search-bar">
+    <form action="/search" method="GET" style="display: flex; width: 100%; gap: 0.5rem;">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search for products...">
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+{% if query %}
+<p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+    Showing results for: <strong>{{ query|safe }}</strong>
+</p>
+{% endif %}
+
+{% if results %}
+<div class="grid grid-4">
+    {% for product in results %}
+    <a href="/product/{{ product.id }}" class="card product-card">
+        <div class="card-img" data-category="{{ product.category }}"></div>
+        <div class="card-body">
+            <span class="category-tag">{{ product.category }}</span>
+            <h3>{{ product.name }}</h3>
+            <p class="price">{{ "%.0f"|format(product.price) }} crowns</p>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div style="text-align: center; padding: 3rem;">
+    <h2>No Results Found</h2>
+    <p style="color: var(--text-secondary);">No products match your search. Perhaps try different terms?</p>
+    <a href="/products" class="btn" style="margin-top: 1rem;">Browse All Products</a>
+</div>
+{% endif %}
+{% endblock %}

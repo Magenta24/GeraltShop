@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Post Contract - GeraltShop{% endblock %}
+
+{% block content %}
+<div class="auth-page" style="max-width: 700px;">
+    <div class="auth-card">
+        <h1>Post a Witcher Contract</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Got a monster problem? Post a contract on the notice board and a witcher will take care of it.
+        </p>
+        <form method="POST" action="/contracts/post">
+            <div class="form-group">
+                <label>Contract Title</label>
+                <input type="text" name="title" placeholder="e.g., 'The Beast of Oxenfurt'" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" placeholder="Describe the problem, what you've seen, where the creature was spotted..." rows="5" required></textarea>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Monster Type</label>
+                    <input type="text" name="monster_type" placeholder="e.g., Griffin, Drowner" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="location" placeholder="e.g., Novigrad Docks" required>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Reward (crowns)</label>
+                    <input type="number" name="reward" placeholder="100" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Difficulty</label>
+                    <select name="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Post Contract</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

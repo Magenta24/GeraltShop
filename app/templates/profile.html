@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.username }} - GeraltShop{% endblock %}
+
+{% block content %}
+<div class="profile-header">
+    <div class="profile-avatar">
+        {% if user.avatar and user.avatar != '/static/images/default_avatar.png' %}
+        <img src="{{ user.avatar }}" alt="Avatar">
+        {% else %}
+        &#9876;
+        {% endif %}
+    </div>
+    <div class="profile-info">
+        <h1>{{ user.username }}</h1>
+        <span class="profile-role">{{ user.role }}</span>
+        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Member since {{ user.created_at }}</p>
+
+        {% if user.bio %}
+        <p style="margin-top: 1rem; color: var(--text-secondary);">{{ user.bio|safe }}</p>
+        {% endif %}
+
+        <div class="profile-stats">
+            <div class="stat">
+                <div class="stat-value">{{ "%.0f"|format(user.crowns_balance) }}</div>
+                <div class="stat-label">Crowns</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">{{ stats.order_count }}</div>
+                <div class="stat-label">Orders</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">{{ review_stats.review_count }}</div>
+                <div class="stat-label">Reviews</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if current_user and current_user.id == user.id %}
+<div style="display: flex; gap: 1rem; margin-top: 1rem;">
+    <a href="/profile/edit" class="btn">Edit Profile</a>
+    <a href="/profile/change-password" class="btn">Change Password</a>
+    <a href="/profile/messages" class="btn">Messages</a>
+</div>
+{% endif %}
+
+<div class="auth-card" style="margin-top: 2rem;">
+    <h3>Contact Information</h3>
+    <p>Email: {{ user.email }}</p>
+</div>
+{% endblock %}

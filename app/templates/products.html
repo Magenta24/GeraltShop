@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Products - GeraltShop{% endblock %}
+
+{% block content %}
+<h1>Our Wares</h1>
+<p style="color: var(--text-secondary); margin-bottom: 1rem;">
+    The finest equipment, potions, and curiosities from across the Continent.
+</p>
+
+<div class="filter-bar">
+    <a href="/products" class="{% if not current_category %}active{% endif %}">All</a>
+    {% for cat in categories %}
+    <a href="/products?category={{ cat }}" class="{% if current_category == cat %}active{% endif %}">{{ cat|title }}</a>
+    {% endfor %}
+</div>
+
+<div class="search-bar">
+    <form action="/search" method="GET" style="display: flex; width: 100%; gap: 0.5rem;">
+        <input type="text" name="q" placeholder="Search for products...">
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+<div class="grid grid-4">
+    {% for product in products %}
+    <a href="/product/{{ product.id }}" class="card product-card">
+        <div class="card-img" data-category="{{ product.category }}"></div>
+        <div class="card-body">
+            <span class="category-tag">{{ product.category }}</span>
+            <h3>{{ product.name }}</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                {{ product.description[:80] }}...
+            </p>
+            <p class="price">{{ "%.0f"|format(product.price) }} crowns</p>
+            {% if product.stock < 10 %}
+            <p class="stock-info low">Only {{ product.stock }} left!</p>
+            {% endif %}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+{% if not products %}
+<div style="text-align: center; padding: 3rem;">
+    <h2>No Products Found</h2>
+    <p style="color: var(--text-secondary);">The merchants have nothing matching your request.</p>
+</div>
+{% endif %}
+{% endblock %}

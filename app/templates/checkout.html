@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - GeraltShop{% endblock %}
+
+{% block content %}
+<h1>Checkout</h1>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div>
+        <div class="auth-card">
+            <h2>Order Summary</h2>
+            {% for item in cart_items %}
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-color);">
+                <span>{{ item.name }} x{{ item.quantity }}</span>
+                <span>{{ "%.0f"|format(item.subtotal) }} crowns</span>
+            </div>
+            {% endfor %}
+            <div style="display: flex; justify-content: space-between; padding-top: 1rem; font-size: 1.3rem; color: var(--gold);">
+                <strong>Total:</strong>
+                <strong>{{ "%.0f"|format(total) }} crowns</strong>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="auth-card">
+            <h2>Shipping & Payment</h2>
+            <form method="POST" action="/checkout">
+                <input type="hidden" name="total" value="{{ total }}" id="order-total">
+
+                <div class="form-group">
+                    <label>Shipping Address</label>
+                    <textarea name="shipping_address" placeholder="Enter your delivery address in Novigrad, Oxenfurt, or surrounding area..." rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Discount Code</label>
+                    <input type="text" name="discount_code" placeholder="Enter discount code (optional)">
+                </div>
+
+                <div style="background: var(--bg-input); padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Payment will be deducted from your crowns balance.
+                        {% if current_user %}
+                        Your balance: <strong style="color: var(--gold);">{{ "%.0f"|format(current_user.crowns_balance) }} crowns</strong>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Place Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

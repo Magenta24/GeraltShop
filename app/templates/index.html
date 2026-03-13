@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id="referral-banner"></div>
+
+<div class="hero">
+    <h1>The White Wolf's Emporium</h1>
+    <p class="subtitle">"Evil is evil. Lesser, greater, middling... Makes no difference. But our prices? Those make a difference."</p>
+    <div id="welcome-message"></div>
+    <div class="hero-actions">
+        <a href="/products" class="btn btn-primary">Browse Wares</a>
+        <a href="/contracts" class="btn">Witcher Contracts</a>
+        <a href="/bestiary" class="btn">Bestiary</a>
+    </div>
+</div>
+
+<h2>Featured Wares</h2>
+<div class="grid grid-4">
+    {% for product in featured_products %}
+    <a href="/product/{{ product.id }}" class="card product-card">
+        <div class="card-img" data-category="{{ product.category }}"></div>
+        <div class="card-body">
+            <span class="category-tag">{{ product.category }}</span>
+            <h3>{{ product.name }}</h3>
+            <p class="price">{{ "%.0f"|format(product.price) }} crowns</p>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 3rem;">
+    <h2>Shop by Category</h2>
+    <div class="grid grid-3" style="margin-top: 1rem;">
+        {% for cat in categories %}
+        <a href="/products?category={{ cat }}" class="card">
+            <div class="card-body" style="text-align: center; padding: 2rem;">
+                <h3>{{ cat|title }}</h3>
+                <p style="color: var(--text-secondary);">Browse our {{ cat }} collection</p>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div style="margin-top: 3rem; text-align: center;">
+    <h2>Custom Greeting</h2>
+    <p style="color: var(--text-secondary);">Enter your name for a personalized welcome:</p>
+    <form action="/greeting" method="GET" style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.5rem;">
+        <input type="text" name="name" placeholder="Your name, witcher..." style="padding: 0.8rem; background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 4px; width: 300px;">
+        <button type="submit" class="btn">Greet Me</button>
+    </form>
+</div>
+{% endblock %}

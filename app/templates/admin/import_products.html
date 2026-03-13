@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Import Products - GeraltShop Admin{% endblock %}
+
+{% block content %}
+<div class="auth-page" style="max-width: 700px;">
+    <div class="auth-card">
+        <h1>Import Products (XML)</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Import products from an XML file or paste XML data directly.
+        </p>
+
+        <form method="POST" action="/admin/import-products" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Upload XML File</label>
+                <input type="file" name="xml_file" accept=".xml">
+            </div>
+
+            <p style="text-align: center; color: var(--text-muted); margin: 1rem 0;">- OR -</p>
+
+            <div class="form-group">
+                <label>Paste XML Data</label>
+                <textarea name="xml_data" rows="10" placeholder='<?xml version="1.0"?>
+<products>
+    <product>
+        <name>Thunderbolt Potion</name>
+        <description>Increases attack power</description>
+        <price>75.00</price>
+        <category>potions</category>
+        <stock>100</stock>
+    </product>
+</products>'></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Import Products</button>
+        </form>
+
+        <div style="margin-top: 2rem; padding: 1rem; background: var(--bg-input); border-radius: 4px;">
+            <h3>XML Format Reference</h3>
+            <pre style="color: var(--text-secondary); font-size: 0.85rem; overflow-x: auto;">&lt;?xml version="1.0"?&gt;
+&lt;products&gt;
+    &lt;product&gt;
+        &lt;name&gt;Product Name&lt;/name&gt;
+        &lt;description&gt;Description&lt;/description&gt;
+        &lt;price&gt;100.00&lt;/price&gt;
+        &lt;category&gt;swords&lt;/category&gt;
+        &lt;stock&gt;50&lt;/stock&gt;
+    &lt;/product&gt;
+&lt;/products&gt;</pre>
+        </div>
+    </div>
+</div>
+{% endblock %}

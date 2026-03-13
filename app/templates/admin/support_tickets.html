@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Support Tickets - GeraltShop Admin{% endblock %}
+
+{% block content %}
+<h1>Support Tickets</h1>
+
+{% if tickets %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Subject</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ticket in tickets %}
+        <tr>
+            <td>#{{ ticket.id }}</td>
+            <td>{{ ticket.username }}</td>
+            <td>{{ ticket.subject }}</td>
+            <td>
+                <span class="difficulty-badge {{ ticket.priority }}">{{ ticket.priority }}</span>
+            </td>
+            <td><span class="order-status {{ ticket.status }}">{{ ticket.status }}</span></td>
+            <td>{{ ticket.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div style="text-align: center; padding: 3rem;">
+    <h2>No Support Tickets</h2>
+    <p style="color: var(--text-secondary);">All quiet on the northern front.</p>
+</div>
+{% endif %}
+{% endblock %}

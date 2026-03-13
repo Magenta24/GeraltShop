@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Bestiary - GeraltShop{% endblock %}
+
+{% block content %}
+<h1>Bestiary</h1>
+<p style="color: var(--text-secondary); margin-bottom: 2rem;">
+    Knowledge is a witcher's greatest weapon. Study your prey before the hunt.
+</p>
+
+{% for creature in creatures %}
+<div class="bestiary-card">
+    <h3>{{ creature.name }} <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: normal;">{{ creature.category }}</span></h3>
+    <p style="margin-bottom: 1rem;">{{ creature.description }}</p>
+    <p class="bestiary-weakness"><strong>Weakness:</strong> {{ creature.weakness }}</p>
+    <p class="bestiary-location" style="margin-top: 0.5rem;"><strong>Found in:</strong> {{ creature.location }}</p>
+    {% if creature.lore %}
+    <details style="margin-top: 1rem;">
+        <summary style="color: var(--gold); cursor: pointer;">Lore & History</summary>
+        <p style="padding: 1rem 0; color: var(--text-secondary);">{{ creature.lore }}</p>
+    </details>
+    {% endif %}
+</div>
+{% endfor %}
+
+{% if not creatures %}
+<div style="text-align: center; padding: 3rem;">
+    <h2>Bestiary Empty</h2>
+    <p style="color: var(--text-secondary);">No creatures documented yet.</p>
+</div>
+{% endif %}
+{% endblock %}
